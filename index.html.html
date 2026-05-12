@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desperte | Presença & Prática</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --cream:#faf7f2;--cream-mid:#f3ede3;--cream-deep:#e8dfd0;
+    --sage:#8a9e8c;--sage-light:#b8ceba;--sage-deep:#5e7a60;
+    --warm:#8c6e52;--warm-light:#c4a882;
+    --text-dark:#2e2820;--text-mid:#6b5e50;--text-soft:#9e9085;
+    --border:rgba(140,110,82,.15);--border-mid:rgba(140,110,82,.25);
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;font-weight:300}
+
+  /* ── HERO ── */
+  .hero{
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+    padding:4rem 2rem 3rem;
+    background:linear-gradient(170deg,#f7f2ea 0%,#eee5d6 50%,#e8ddd0 100%);
+    position:relative;overflow:hidden;
+  }
+  .ring{position:absolute;border-radius:50%;border:1px solid rgba(140,110,82,.1);top:50%;left:50%;transform:translate(-50%,-50%);animation:breathe 7s ease-in-out infinite}
+  .ring:nth-child(1){width:440px;height:440px}
+  .ring:nth-child(2){width:660px;height:660px;border-color:rgba(140,110,82,.06);animation-delay:.8s}
+  .ring:nth-child(3){width:880px;height:880px;border-color:rgba(140,110,82,.03);animation-delay:1.6s}
+  @keyframes breathe{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+
+  .badge{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--warm);margin-bottom:2rem;position:relative;z-index:2;display:flex;align-items:center;gap:.75rem}
+  .badge::before,.badge::after{content:'';display:inline-block;width:28px;height:1px;background:var(--warm-light)}
+  .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(5rem,14vw,10rem);font-weight:300;line-height:.9;color:var(--text-dark);letter-spacing:-3px;position:relative;z-index:2;margin-bottom:.6rem}
+  .hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(.95rem,2vw,1.2rem);font-weight:300;font-style:italic;color:var(--warm);letter-spacing:5px;margin-bottom:2rem;position:relative;z-index:2}
+  .hero-desc{max-width:500px;font-size:1rem;line-height:1.9;color:var(--text-mid);position:relative;z-index:2}
+  .scroll-hint{position:relative;z-index:2;margin-top:2.5rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text-soft);font-size:.75rem;letter-spacing:2px;text-transform:uppercase}
+  .scroll-hint::after{content:'';display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--warm-light),transparent);margin-top:.25rem}
+
+  /* ── DIVIDER ── */
+  .divider{width:1px;height:55px;background:linear-gradient(to bottom,transparent,var(--border-mid),transparent);margin:0 auto}
+
+  /* ── SECTIONS ── */
+  .wrap{max-width:920px;margin:0 auto;padding:4rem 2rem}
+  .label{font-size:10px;letter-spacing:3.5px;text-transform:uppercase;color:var(--sage-deep);margin-bottom:1.25rem;display:flex;align-items:center;gap:.6rem}
+  .label::after{content:'';flex:1;max-width:36px;height:1px;background:var(--sage-light)}
+  .sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,4.5vw,3rem);font-weight:300;line-height:1.2;color:var(--text-dark);margin-bottom:1.25rem}
+  .sec-body{font-size:.97rem;line-height:1.9;color:var(--text-mid);max-width:580px}
+
+  /* ── BENEFITS ── */
+  .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.25rem;margin-top:2.5rem}
+  .card{background:#fff;border:1px solid var(--border);padding:1.75rem 1.4rem;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(140,110,82,.08)}
+  .card-icon{width:32px;height:32px;border-radius:50%;background:var(--cream-mid);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--sage-deep);font-size:.9rem}
+  .card-title{font-size:.78rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text-dark);margin-bottom:.6rem}
+  .card-body{font-size:.86rem;line-height:1.7;color:var(--text-soft)}
+
+  /* ── PARA QUEM ── */
+  .for-whom{background:linear-gradient(135deg,#eeeae2 0%,#e5ddd0 100%);padding:4rem 2rem}
+  .checklist{list-style:none;margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem}
+  .checklist li{display:flex;align-items:flex-start;gap:.9rem;font-size:.93rem;line-height:1.65;color:var(--text-mid);padding:1.1rem 1rem;background:rgba(255,255,255,.5);border:1px solid var(--border)}
+  .checklist li::before{content:'✓';color:var(--sage-deep);font-weight:500;flex-shrink:0;font-size:.82rem;margin-top:.1rem}
+
+  /* ── SOBRE EDUARDO ── */
+  .edu-section{background:var(--cream);padding:4rem 2rem}
+  .edu-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:3rem;align-items:start}
+  .edu-photo-col{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+  .edu-photo{width:180px;height:180px;border-radius:50%;object-fit:cover;border:3px solid var(--cream-deep);box-shadow:0 8px 32px rgba(140,110,82,.15)}
+  .edu-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--text-dark);text-align:center}
+  .edu-role{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--warm);text-align:center}
+  .edu-text p{font-size:.96rem;line-height:1.95;color:var(--text-mid);margin-bottom:1rem}
+  .edu-text p:last-child{margin-bottom:0}
+  .edu-text em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:var(--warm)}
+
+  /* ── COMUNIDADE ── */
+  .community-section{background:linear-gradient(160deg,#f0ebe0 0%,#e8e0d2 100%);padding:4rem 2rem}
+  .community-inner{max-width:920px;margin:0 auto}
+  .community-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:2rem}
+  .comm-text p{font-size:.96rem;line-height:1.95;color:var(--text-mid);margin-bottom:1rem}
+  .comm-text p:last-child{margin-bottom:0}
+  .comm-list{list-style:none;display:flex;flex-direction:column;gap:.75rem}
+  .comm-list li{display:flex;align-items:center;gap:.75rem;font-size:.93rem;line-height:1.6;color:var(--text-mid)}
+  .comm-list li::before{content:'🌿';font-size:.85rem;flex-shrink:0}
+
+  /* ── COMO FUNCIONA ── */
+  .how-section{background:var(--cream);padding:4rem 2rem}
+  .how-inner{max-width:920px;margin:0 auto}
+  .how-intro{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;line-height:1.85;color:var(--text-mid);max-width:600px;margin-bottom:2.5rem;padding:.75rem 1.25rem;border-left:2px solid var(--sage-light)}
+  .days-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+  @media(max-width:700px){.days-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:420px){.days-grid{grid-template-columns:1fr}}
+  .day-card{background:#fff;border:1px solid var(--border);padding:1.4rem 1rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6rem;transition:transform .3s,box-shadow .3s}
+  .day-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(140,110,82,.1)}
+  .day-card.live-card{background:linear-gradient(160deg,#eef4ee,#e6f0e8);border-color:var(--sage-light)}
+  .day-dot{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .day-dot.sage{background:#ddeedd}
+  .day-dot.warm{background:#f0e8df}
+  .day-dot.live{background:#d6eadf}
+  .live-badge{display:inline-block;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;background:var(--sage-deep);color:#fff;padding:.2rem .5rem;border-radius:2px;margin-top:.1rem}
+  .day-name{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft)}
+  .day-theme{font-size:.84rem;font-weight:500;color:var(--text-dark);line-height:1.4}
+
+  /* ── DEPOIMENTOS ── */
+  .test-section{background:var(--cream);padding:4rem 2rem}
+  .test-inner{max-width:920px;margin:0 auto}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem;margin-top:2.5rem}
+  .test-card{background:#fff;border:1px solid var(--border);padding:1.75rem}
+  .quote{font-family:'Cormorant Garamond',serif;font-size:3.5rem;color:var(--sage-light);line-height:1;margin-bottom:.4rem}
+  .test-text{font-family:'Cormorant Garamond',serif;font-size:1.02rem;font-style:italic;font-weight:300;line-height:1.8;color:var(--text-mid);margin-bottom:1.25rem}
+  .test-line{width:28px;height:1px;background:var(--warm-light);margin-bottom:.9rem}
+  .test-name{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--warm)}
+
+  /* ── CONVITE ── */
+  .invite-section{background:linear-gradient(135deg,#ebe6da 0%,#e0d8ca 100%);padding:5rem 2rem;text-align:center}
+  .invite-inner{max-width:600px;margin:0 auto}
+  .invite-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:300;font-style:italic;line-height:1.8;color:var(--text-dark)}
+  .invite-text strong{font-weight:400;color:var(--warm);font-style:normal}
+
+  /* ── PREÇO + CTA ── */
+  .price-section{background:var(--cream-mid);padding:4rem 2rem 5rem}
+  .price-inner{max-width:500px;margin:0 auto;text-align:center}
+  .price-box{background:#fff;border:1px solid var(--border-mid);padding:3rem 2.25rem;margin-top:2.5rem}
+  .price-tag{display:inline-block;background:var(--sage-light);color:var(--sage-deep);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:.35rem 1.1rem;margin-bottom:1.75rem}
+  .price-amount{font-family:'Cormorant Garamond',serif;font-size:5.5rem;font-weight:300;color:var(--text-dark);line-height:1}
+  .price-currency{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;vertical-align:super;color:var(--text-mid)}
+  .price-period{font-size:.76rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-soft);margin:.4rem 0 2rem}
+  .price-features{list-style:none;margin-bottom:2.25rem;text-align:left;display:flex;flex-direction:column;gap:.8rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.4rem 0}
+  .price-features li{font-size:.88rem;color:var(--text-mid);display:flex;align-items:center;gap:.7rem}
+  .price-features li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sage-light);flex-shrink:0}
+  .btn-cta{display:block;width:100%;padding:1.1rem 2rem;background:var(--sage-deep);color:#fff;font-family:'DM Sans',sans-serif;font-weight:400;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;text-align:center;border:none;cursor:pointer;transition:background .3s,transform .2s;margin-bottom:.9rem}
+  .btn-cta:hover{background:var(--sage);transform:translateY(-2px)}
+  .guarantee{font-size:.76rem;color:var(--text-soft)}
+
+  /* ── FOOTER ── */
+  footer{padding:2.5rem 2rem;text-align:center;background:var(--cream-deep);border-top:1px solid var(--border)}
+  .footer-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--warm);letter-spacing:2px;margin-bottom:.35rem}
+  .footer-sub{font-size:.7rem;color:var(--text-soft);letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem}
+  .footer-copy{font-size:.72rem;color:var(--text-soft)}
+
+  @media(max-width:650px){
+    .edu-inner{grid-template-columns:1fr}
+    .edu-photo-col{flex-direction:row;gap:1.5rem;align-items:center}
+    .edu-photo{width:120px;height:120px}
+    .community-cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <span class="badge">Comunidade no WhatsApp</span>
+  <h1 class="hero-title">Desperte</h1>
+  <p class="hero-sub">Presença &amp; Prática</p>
+  <p class="hero-desc">Uma prática guiada para silenciar a mente, reduzir a ansiedade e voltar para si — de forma simples, consistente e real.</p>
+  <div class="scroll-hint">Conheça a comunidade</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SEÇÃO DE DOR -->
+<div class="wrap">
+  <span class="label">Se você sente isso</span>
+  <h2 class="sec-title">Talvez você esteja vivendo assim...</h2>
+  <ul class="checklist" style="margin-top:2rem">
+    <li>A mente não para, mesmo quando tudo está em silêncio</li>
+    <li>Sente ansiedade ou um cansaço mental constante</li>
+    <li>Já tentou meditar, mas nunca conseguiu manter</li>
+    <li>Sente que está desconectado(a) de si mesmo(a)</li>
+    <li>Vive no automático, sem presença real no dia a dia</li>
+    <li>No fundo, sente que algo precisa mudar</li>
+  </ul>
+</div>
+
+<div class="divider"></div>
+
+<!-- O QUE É -->
+<div class="wrap">
+  <span class="label">O que é</span>
+  <h2 class="sec-title">Não é mais conteúdo.<br><em style="color:var(--warm)">É prática real.</em></h2>
+  <p class="sec-body">A Desperte é uma comunidade no WhatsApp criada para transformar a meditação em um hábito vivo. Aqui, você não apenas aprende — você pratica, sente e integra.</p>
+  <div class="grid-4">
+    <div class="card"><div class="card-icon">◯</div><div class="card-title">Meditações guiadas</div><div class="card-body">Práticas semanais enviadas direto no WhatsApp, para você meditar onde e quando quiser.</div></div>
+    <div class="card"><div class="card-icon">◌</div><div class="card-title">Autoconhecimento</div><div class="card-body">Reflexões, exercícios e ferramentas para você se entender melhor e viver com mais intenção.</div></div>
+    <div class="card"><div class="card-icon">◎</div><div class="card-title">Rotina consistente</div><div class="card-body">Suporte e lembretes gentis para criar e manter uma prática que realmente dura.</div></div>
+    <div class="card"><div class="card-icon">✦</div><div class="card-title">Menos ansiedade</div><div class="card-body">Técnicas testadas para acalmar a mente, reduzir o estresse e cultivar presença no dia a dia.</div></div>
+  </div>
+</div>
+
+<!-- PARA QUEM -->
+<div class="for-whom">
+  <div style="max-width:920px;margin:0 auto">
+    <span class="label">Para quem é</span>
+    <h2 class="sec-title">Você vai se identificar se...</h2>
+    <ul class="checklist">
+      <li>Sente que a mente não para e quer aprender a desacelerar</li>
+      <li>Já tentou meditar mas não conseguiu criar o hábito sozinho(a)</li>
+      <li>Quer se conhecer melhor e viver com mais propósito</li>
+      <li>Sente ansiedade e busca ferramentas práticas para lidar com ela</li>
+      <li>Quer fazer parte de uma comunidade com intenção e profundidade</li>
+      <li>Busca transformação real, não apenas motivação passageira</li>
+    </ul>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SOBRE EDUARDO -->
+<div class="edu-section">
+  <div class="edu-inner">
+    <div class="edu-photo-col">
+      <img class="edu-photo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4QLiRXhpZgAATU0AKgAAAAgABAE7AAIAAAAIAAABSodpAAQAAAABAAABUpydAAEAAAAQAAACyuocAAcAAAEMAAAAPgAAAAAc6gAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARWR1YXJkbwAABZADAAIAAAAUAAACoJAEAAIAAAAUAAACtJKRAAIAAAADNzIAAJKSAAIAAAADNzIAAOocAAcAAAEMAAABlAAAAAAc6gAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMjAyNjowNDoyOSAxNjoxMToyNgAyMDI2OjA0OjI5IDE2OjExOjI2AAAARQBkAHUAYQByAGQAbwAAAP/hBBpodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIi8+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPjx4bXA6Q3JlYXRlRGF0ZT4yMDI2LTA0LTI5VDE2OjExOjI2LjcyMDwveG1wOkNyZWF0ZURhdGU+PC9yZGY6RGVzY3JpcHRpb24+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iPjxkYzpjcmVhdG9yPjxyZGY6U2VxIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpsaT5FZHVhcmRvPC9yZGY6bGk+PC9yZGY6U2VxPg0KCQkJPC9kYzpjcmVhdG9yPjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA8P3hwYWNrZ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" alt="Eduardo Finkler" />
+      <div>
+        <div class="edu-name">Eduardo Finkler</div>
+        <div class="edu-role">Terapeuta &amp; Guia</div>
+      </div>
+    </div>
+    <div class="edu-text">
+      <span class="label">Quem sou eu</span>
+      <h2 class="sec-title" style="margin-bottom:1.5rem">Antes de ensinar...<br><em style="color:var(--warm);font-style:italic">eu precisei me perder.</em></h2>
+      <p>Por muito tempo, eu também vivi com a mente acelerada, buscando respostas fora. Li, estudei, explorei caminhos… mas nada realmente se sustentava na prática.</p>
+      <p>Até que percebi algo essencial: não era sobre aprender mais. Era sobre viver a prática.</p>
+      <p>Foi nesse retorno para dentro que tudo começou a se transformar. Não como ideia — mas como experiência real.</p>
+      <p>Hoje, eu guio pessoas que estão exatamente nesse ponto: cansadas da teoria e prontas para viver algo verdadeiro.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SOBRE A COMUNIDADE -->
+<div class="community-section">
+  <div class="community-inner">
+    <span class="label">A comunidade</span>
+    <h2 class="sec-title">Não foi criada para<br><em style="font-style:italic;color:var(--warm)">ensinar algo novo.</em></h2>
+    <div class="community-cols">
+      <div class="comm-text">
+        <p>A Desperte não foi criada como mais um curso. Ela é um espaço vivo de prática.</p>
+        <p>Aqui, o foco não está em aprender algo novo — mas em retornar ao que sempre esteve presente.</p>
+      </div>
+      <div>
+        <p style="font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage-deep);margin-bottom:1rem">Um espaço para</p>
+        <ul class="comm-list">
+          <li>Desacelerar e reencontrar o ritmo natural</li>
+          <li>Respirar com intenção e presença</li>
+          <li>Sentir o que a mente tanto evita</li>
+          <li>Reconectar com o que é essencial</li>
+          <li>Permitir que a vida se revele de outra forma</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<div class="how-section">
+  <div class="how-inner">
+    <span class="label">Como funciona</span>
+    <h2 class="sec-title">Uma jornada contínua,<br><em style="font-style:italic;color:var(--warm)">mês a mês.</em></h2>
+    <p class="how-intro">Todo mês um tema específico guia a nossa caminhada — criando uma jornada viva, progressiva e com profundidade real.</p>
+    <div class="days-grid">
+      <div class="day-card">
+        <div class="day-dot sage">🧘</div>
+        <div class="day-name">Segunda</div>
+        <div class="day-theme">Meditação guiada</div>
+      </div>
+      <div class="day-card">
+        <div class="day-dot warm">🌿</div>
+        <div class="day-name">Terça</div>
+        <div class="day-theme">Autoconhecimento</div>
+      </div>
+      <div class="day-card live-card">
+        <div class="day-dot live">🎙️</div>
+        <div class="live-badge">Ao vivo</div>
+        <div class="day-name">Quarta</div>
+        <div class="day-theme">Aula de meditação ao vivo</div>
+      </div>
+      <div class="day-card">
+        <div class="day-dot warm">🌿</div>
+        <div class="day-name">Quinta</div>
+        <div class="day-theme">Autoconhecimento</div>
+      </div>
+      <div class="day-card">
+        <div class="day-dot sage">🧘</div>
+        <div class="day-name">Sexta</div>
+        <div class="day-theme">Meditação guiada</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<div class="test-section">
+  <div class="test-inner">
+    <span class="label">O que dizem</span>
+    <h2 class="sec-title">Histórias reais<br>de transformação</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="quote">"</div>
+        <p class="test-text">Em três semanas já percebi uma diferença enorme na minha relação com a ansiedade. A comunidade me ajudou a criar um ritual matinal que mudou meu dia todo.</p>
+        <div class="test-line"></div>
+        <span class="test-name">Ana C. — membro há 2 meses</span>
+      </div>
+      <div class="test-card">
+        <div class="quote">"</div>
+        <p class="test-text">Nunca consegui meditar antes. Aqui tudo é acessível, sem pressão. É a primeira vez que sinto que realmente me conheço um pouco mais.</p>
+        <div class="test-line"></div>
+        <span class="test-name">Rodrigo M. — membro há 1 mês</span>
+      </div>
+      <div class="test-card">
+        <div class="quote">"</div>
+        <p class="test-text">O grupo tem uma energia muito bonita. Não é só conteúdo — é presença de verdade. Vale cada centavo e cada minuto dedicado.</p>
+        <div class="test-line"></div>
+        <span class="test-name">Mariana F. — membro há 3 meses</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONVITE -->
+<div class="invite-section">
+  <div class="invite-inner">
+    <p class="invite-text">
+      Talvez você não esteja buscando algo novo.<br>
+      Talvez esteja apenas <strong>cansado de se afastar de si.</strong><br><br>
+      Se esse chamado faz sentido — mesmo que sutil —<br>
+      <strong>esse é o momento de começar.</strong>
+    </p>
+  </div>
+</div>
+
+<!-- PREÇO + BOTÃO -->
+<div class="price-section">
+  <div class="price-inner">
+    <span class="label" style="justify-content:center">Investimento</span>
+    <h2 class="sec-title">Comece sua prática hoje.</h2>
+    <div class="price-box">
+      <div class="price-tag">Acesso mensal</div>
+      <div class="price-amount"><span class="price-currency">R$</span>39</div>
+      <div class="price-period">por mês</div>
+      <ul class="price-features">
+        <li>Meditações guiadas toda semana</li>
+        <li>Conteúdo de autoconhecimento semanal</li>
+        <li>Jornada contínua com temas mensais</li>
+        <li>Comunidade ativa e suporte no WhatsApp</li>
+        <li>Ferramentas práticas para reduzir ansiedade</li>
+      </ul>
+      <p style="margin-bottom:1.25rem;font-size:.85rem;color:var(--text-mid);font-style:italic">As vagas são limitadas para manter a qualidade da comunidade.</p>
+      <a href="https://pay.hotmart.com/S105797429T?off=b017pngg&checkoutMode=6" class="btn-cta">Entrar na Comunidade</a>
+      <p class="guarantee">Sem fidelidade · Cancele quando quiser</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Desperte</div>
+  <div class="footer-sub">Presença &amp; Prática</div>
+  <p class="footer-copy">© 2026 Desperte · Todos os direitos reservados</p>
+</footer>
+
+</body>
+</html>
